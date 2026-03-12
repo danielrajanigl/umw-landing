@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #10b981;
+  --primary-dark: #34d399;
+  --secondary: #06b6d4;
+  --secondary-dark: #22d3ee;
+  --accent: #22d3ee;
+  --accent-dark: #06b6d4;
+  --background: #fafbfc;
+  --card: #ffffff;
+  --muted: #f1f5f9;
+  --border: #e2e8f0;
+  --background-dark: #0a0f1c;
+  --card-dark: #1e293b;
+  --muted-dark: #1e293b;
+  --border-dark: #334155;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.875rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.dark {
+  --background: var(--background-dark);
+  --card: var(--card-dark);
+  --muted: var(--muted-dark);
+  --border: var(--border-dark);
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: #0a0f1c;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    color: #fafbfc;
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  p {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    background: linear-gradient(to right, #10b981, #06b6d4, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .dark .glass {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+}
+
+@layer utilities {
+* {
+  transition-property: color, background-color, border-color, transform, opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* HubSpot Form Styling */
+.hubspot-form-wrapper :global(.hs-form) {
+  font-family: inherit;
+}
+
+.hubspot-form-wrapper :global(.hs-form-field) {
+  margin-bottom: 1.5rem;
+}
+
+.hubspot-form-wrapper :global(.hs-form-field label) {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+}
+
+.hubspot-form-wrapper :global(.hs-form-field input),
+.hubspot-form-wrapper :global(.hs-form-field textarea),
+.hubspot-form-wrapper :global(.hs-form-field select) {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--border);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.hubspot-form-wrapper :global(.hs-form-field input:focus),
+.hubspot-form-wrapper :global(.hs-form-field textarea:focus),
+.hubspot-form-wrapper :global(.hs-form-field select:focus) {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.hubspot-form-wrapper :global(.hs-submit) {
+  margin-top: 1.5rem;
+}
+
+.hubspot-form-wrapper :global(.hs-button) {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(to right, #10b981, #06b6d4);
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hubspot-form-wrapper :global(.hs-button:hover) {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
