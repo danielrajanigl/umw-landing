@@ -34,11 +34,11 @@ export function HubSpotForm({
           region,
           css: '',
           cssClass: 'hubspot-form-custom',
-          onFormReady: ($form: any) => {
+          onFormReady: () => {
             // Track form view
             trackEvent('hubspot_form_view', { form_id: formId })
           },
-          onFormSubmit: ($form: any) => {
+          onFormSubmit: () => {
             // Track form submission
             trackEvent('hubspot_form_submit', { form_id: formId })
           }

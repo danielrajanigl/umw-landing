@@ -16,7 +16,7 @@ declare global {
   interface Window {
     dataLayer?: any[]
     gtag?: (...args: any[]) => void
-    fbq?: (...args: any[]) => void
+    fbq?: ((...args: any[]) => void) & { q?: any[][]; l?: number }
     ttq?: {
       load: (id: string) => void
       page: () => void
@@ -24,7 +24,7 @@ declare global {
       track: (event: string, properties?: any) => void
     }
     _linkedin_partner_id?: string
-    lintrk?: (...args: any[]) => void
+    lintrk?: ((...args: any[]) => void) & { q?: any[][] }
   }
 }
 
@@ -84,18 +84,20 @@ export function initGTM(containerId: string) {
 export function initMetaPixel(pixelId: string) {
   if (!pixelId) return
 
-  window.fbq = window.fbq || function(...args: any[]) {
-    (window.fbq.q = window.fbq.q || []).push(args)
+  if (!window.fbq) {
+    const fbq = function(...args: any[]) { (fbq as any).q.push(args) } as any
+    fbq.q = [] as any[]
+    fbq.l = +new Date()
+    window.fbq = fbq
   }
-  window.fbq.l = +new Date()
 
   const script = document.createElement('script')
   script.async = true
   script.src = `https://connect.facebook.net/en_US/fbevents.js`
   document.head.appendChild(script)
 
-  window.fbq('init', pixelId)
-  window.fbq('track', 'PageView')
+  window.fbq?.('init', pixelId)
+  window.fbq?.('track', 'PageView')
 }
 
 // Initialize TikTok Pixel
@@ -124,8 +126,10 @@ export function initLinkedInTag(partnerId: string) {
   if (!partnerId) return
 
   window._linkedin_partner_id = partnerId
-  window.lintrk = window.lintrk || function(...args: any[]) {
-    (window.lintrk.q = window.lintrk.q || []).push(args)
+  if (!window.lintrk) {
+    const lintrk = function(...args: any[]) { (lintrk as any).q.push(args) } as any
+    lintrk.q = [] as any[]
+    window.lintrk = lintrk
   }
 
   const script = document.createElement('script')

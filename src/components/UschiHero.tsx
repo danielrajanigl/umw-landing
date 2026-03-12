@@ -1,6 +1,5 @@
 import { motion } from 'motion/react'
 import { Button } from './ui/button'
-import { trackEvent } from '../lib/analytics'
 import { ExternalLink } from './ExternalLink'
 
 export function UschiHero() {
